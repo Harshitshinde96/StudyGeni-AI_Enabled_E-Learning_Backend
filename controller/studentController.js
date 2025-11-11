@@ -1,5 +1,5 @@
 import File from "../model/FileModel.js";
-import User from "../model/UserModel.js";
+import { generateAISummary, generateAIQuiz } from "../utils/aiHelper.js";
 
 export const viewAllFiles = async (req, res) => {
   try {
@@ -50,6 +50,41 @@ export const viewMaterialDetails = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Server error while fetching file details",
+    });
+  }
+};
+export const getFileSummary = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const file = await File.findById(id);
+    if (!file) return res.status(404).json({ message: "File not found" });
+
+    const summary = await generateAISummary(file.fileUrl, file.title);
+    res.status(200).json({ success: true, summary });
+  } catch (error) {
+    console.error("AI Summary Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error generating summary",
+      error: error.message,
+    });
+  }
+};
+
+export const getFileQuiz = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const file = await File.findById(id);
+    if (!file) return res.status(404).json({ message: "File not found" });
+
+    const quiz = await generateAIQuiz(file.fileUrl, file.title);
+    res.status(200).json({ success: true, quiz });
+  } catch (error) {
+    console.error("AI Quiz Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error generating quiz",
+      error: error.message,
     });
   }
 };

@@ -17,8 +17,24 @@ export const uploadStudyMaterial = async (req, res) => {
       });
     }
 
+    // Validate file is a PDF
+    if (
+      req.file.mimetype !== "application/pdf" &&
+      !req.file.originalname.endsWith(".pdf")
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Only PDF files are supported. Please convert your file to PDF format.",
+      });
+    }
+
     // Upload file to Cloudinary
-    const result = await uploadDocumentToCloudinary(req.file.buffer, "files"); //Helper function is used here
+    const result = await uploadDocumentToCloudinary(
+      req.file.buffer,
+      "files",
+      req.file.originalname
+    ); //Helper function is used here
 
     // Save document metadata in DB
     const newFile = await File.create({

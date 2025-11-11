@@ -11,10 +11,8 @@ const fileFilter = (req, file, cb) => {
 
   const allowedTypes = [
     "application/pdf", // PDF
-    "application/msword", // DOC
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // DOCX
-    "application/vnd.ms-powerpoint", // PPT (old format)
-    "application/vnd.openxmlformats-officedocument.presentationml.presentation", // PPTX (new format)
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation", // PPTX
   ];
 
   if (allowedTypes.includes(file.mimetype)) {

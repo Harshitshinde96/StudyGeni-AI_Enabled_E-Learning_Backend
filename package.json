@@ -2,14 +2,14 @@
   "name": "studygeni---ai-enabled-e-learning",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "api/index.js",
   "scripts": {
     "start": "node api/index.js",
     "run": "nodemon api/index.js",
     "dev": "nodemon api/index.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Harshit Shinde",
   "license": "ISC",
   "type": "module",
   "dependencies": {
@@ -19,11 +19,11 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mammoth": "^1.11.0",
     "mongoose": "^8.19.3",
     "multer": "^2.0.2",
-    "node-fetch": "^3.3.2",
-    "nodemon": "^3.1.10",
-    "pptx2json": "^0.0.10"
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
   }
 }

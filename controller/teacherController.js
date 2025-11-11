@@ -15,34 +15,26 @@ export const uploadStudyMaterial = async (req, res) => {
       return res.status(400).json({
         message: "No file uploaded!",
       });
-    }
+    } // Upload file to Cloudinary
 
-    // Validate file is a PDF
-    if (
-      req.file.mimetype !== "application/pdf" &&
-      !req.file.originalname.endsWith(".pdf")
-    ) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "Only PDF files are supported. Please convert your file to PDF format.",
-      });
-    }
+    // --- 1. REMOVED ---
+    // The PDF-only validation block is GONE.
+    // Your multer 'fileFilter' handles validation now.
+    // ------------------
 
-    // Upload file to Cloudinary
-    const result = await uploadDocumentToCloudinary(
-      req.file.buffer,
-      "files",
-      req.file.originalname
-    ); //Helper function is used here
+    // Note: Your helper only takes 2 args, the 3rd is ignored
+    const result = await uploadDocumentToCloudinary(req.file.buffer, "files"); // Save document metadata in DB
 
-    // Save document metadata in DB
     const newFile = await File.create({
       title,
       description,
       subject,
       fileUrl: result.secure_url,
       createdBy: req.user._id,
+      // --- 2. ADDED ---
+      // This is the crucial line to save the file type
+      mimetype: req.file.mimetype,
+      // ----------------
     });
 
     res.status(201).json({
@@ -59,7 +51,6 @@ export const uploadStudyMaterial = async (req, res) => {
     });
   }
 };
-
 export const viewMyUploads = async (req, res) => {
   try {
     const teacherId = req.user.id;
